@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos PDP - Panel del Residente</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos básicos para el modal */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .modal.hidden { display: none; }
+        .modal-content { background: white; padding: 25px; border-radius: 8px; width: 350px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .modal-actions { margin-top: 20px; display: flex; justify-content: space-between; }
+        .hidden { display: none; }
+        
+        /* Estilos para la lista de cuotas */
+        #lista-cuotas-pendientes { max-height: 200px; overflow-y: auto; margin: 15px 0; border: 1px solid #ddd; padding: 10px; border-radius: 4px; }
+        #lista-cuotas-pendientes div { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-icon">🏠</div>
+        <div class="navbar-title">
+            <h1>Pagos PDP</h1>
+            <p>Sistema de cobros</p>
+        </div>
+        <div style="margin-left: auto;">
+            <button id="btn-logout" class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; background: transparent; color: white; border-color: white;">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="main-container dashboard-layout">
+        <div class="dashboard-content">
+            <div class="header-section">
+                <h2 id="residente-nombre">Cargando...</h2>
+                <p>Panel de control para la Casa: <strong id="residente-casa" style="color: var(--terracota);">--</strong></p>
+            </div>
+
+            <div class="status-card" id="status-card">
+                <h3 id="status-title">Estado de Cuenta</h3>
+                <p id="status-message">Calculando estado...</p>
+                <div id="payment-action-container" class="hidden" style="margin-top: 15px;">
+                    <button id="btn-abrir-modal-pago" class="btn-submit">Seleccionar cuotas a pagar</button>
+                </div>
+            </div>
+
+            <div class="history-section" style="margin-top: 30px;">
+                <h3>Historial de Pagos</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Mes de Cobro</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-pagos-residente"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-pagar" class="modal hidden">
+        <div class="modal-content">
+            <h3>Seleccionar Cuotas a Pagar</h3>
+            <div id="lista-cuotas-pendientes">
+                </div>
+            <p><strong>Total a pagar: $<span id="monto-total-seleccionado">0.00</span></strong></p>
+            
+            <div class="modal-actions">
+                <button id="btn-cancelar" class="btn-secondary">Cancelar</button>
+                <button id="btn-confirmar" class="btn-submit">Pagar Seleccionadas</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/General/dashboard_residente.js"></script>
+</body>
+</html>

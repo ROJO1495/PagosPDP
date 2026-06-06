@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos PDP - Gestión de Fechas de Cobro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <style>
+        /* Estilos necesarios para el pop-up */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal.hidden { display: none; }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-icon"><img src="img/logo.png" alt="Pagos PDP" style="height: 50px;"></div>
+        <div class="navbar-title">
+            <h1>Pagos PDP</h1>
+            <p>Sistema de cobros</p>
+        </div>
+        <div class="navbar-user">
+            <span>Juan Ramírez</span>
+            <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <nav>
+                <a href="dashboard_admin.html" class="sidebar-item">Dashboard</a>
+                <a href="ReporteCuotasPagadas.html" class="sidebar-item">Reportes</a>
+                <a href="Fecha_Cobro.html" class="sidebar-item active">Fechas de cobro</a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <div>
+                    <h2>Planificación de Fechas de Cobro</h2>
+                    <p>Configura los períodos de facturación, montos globales y vencimientos.</p>
+                </div>
+                <div class="admin-header-actions">
+                    <button class="btn-add" id="btn-abrir-modal">+ Nueva Fecha de Cobro</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Descripción / Mes</th>
+                            <th>Monto Global</th>
+                            <th>Última Emisión</th>
+                            <th>Próximo Vence</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-fechas-cobro">
+                        <tr>
+                            <td colspan="5" class="text-center" style="padding: 24px; color: var(--gris-texto);">
+                                Cargando ciclos de cobro activos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal hidden" id="modal-cobro">
+        <div class="modal-content">
+            <h3 id="modal-titulo">Asignar Ciclo de Cobro</h3>
+            <form id="form-fecha-cobro">
+                <input type="hidden" id="cobro-id">
+                <div class="form-group">
+                    <label>Descripción o Período:</label>
+                    <input type="text" id="cobro-descripcion" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Monto Establecido ($):</label>
+                    <input type="number" id="cobro-monto" class="form-input" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Emisión:</label>
+                    <input type="date" id="cobro-emision" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Vencimiento:</label>
+                    <input type="date" id="cobro-vence" class="form-input" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-filter" id="btn-cerrar-modal">Cancelar</button>
+                    <button type="submit" class="btn-submit">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/Administracion/fecha_cobro.js"></script>
+    <script>
+        function cerrarSesion() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
